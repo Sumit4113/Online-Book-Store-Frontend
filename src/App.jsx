@@ -12,7 +12,7 @@ import ScrollTop from "./components/ScrollTop";
 import Payment from "./pages/Payment";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import AdminDashboard from "./pages/Admindashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import About from "./pages/About";
 import AddBook from "./pages/AddBook";
