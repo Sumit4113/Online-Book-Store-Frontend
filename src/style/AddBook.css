@@ -1,0 +1,101 @@
+.add-book-container {
+  max-width: 500px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.add-book-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.book-forms {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.book-forms input,
+.book-forms textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.book-forms textarea {
+  height: 100px;
+  resize: none;
+}
+
+.book-forms button {
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 200px;        /* give fixed width */
+  margin: 0 auto;      /* center horizontally */
+}
+
+.book-forms button:hover {
+  background-color: #0056b3;
+}
+
+.file-group {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Different styles */
+.image-box {
+  border: 2px solid #28a745;
+  background-color: #eafaf1;
+}
+
+.pdf-box {
+  border: 2px solid #dc3545;
+  background-color: #fdecea;
+}
+
+.file-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+
+}
+
+.file-name {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.preview-img {
+  width: 100px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+.loader {
+  margin: 15px 0;
+  padding: 10px;
+  background: #e3f2fd;
+  color: #0d47a1;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}

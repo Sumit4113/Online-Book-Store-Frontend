@@ -1,0 +1,142 @@
+.slider {
+    position: relative;
+    width: 1300px;
+    height: 31rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.25);
+    top: 40px;
+    left: 30px;
+
+}
+
+/* Slides */
+.slide {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Background */
+.slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* Content */
+.content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0 48px;
+    max-width: 600px;
+    color: #fff;
+}
+
+.content h2 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.content p {
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+    opacity: 0.9;
+}
+
+.btn {
+    width: fit-content;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    background-color: #142d4c;
+    color: #ffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-left: 130px;
+}
+
+.btn:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(20, 45, 76, 0.2);
+}
+
+/* Navigation */
+.navBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(159, 211, 199, 0.9);
+    color: #ffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 20;
+}
+.navBtn:hover {
+  background-color: var(--accent-teal);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+.navBtn.left {
+    left: 25px;
+}
+
+.navBtn.right {
+    right: 25px;
+}
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(172, 90, 122, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 32px;
+    background-color: var(--accent-teal);
+}

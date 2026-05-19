@@ -1,0 +1,45 @@
+import api from "./Api";
+
+export const loginUser = async (loginData) => {
+  try {
+    const res = await api.post("/auth/login", loginData);
+    console.log("FULL RESPONSE:", res.data);
+    const data = res.data;
+
+    // 🔥 Store everything
+    localStorage.setItem("accessToken", data.accessToken);
+    localStorage.setItem("role", data.userResponse.userRole);
+
+    // (if you add subscription later)
+    // localStorage.setItem("isSubscribed", data.user.isSubscribed);
+
+    return data;
+  } catch (err) {
+    console.error("LOGIN ERROR:", err.response?.data || err.message);
+    return null;
+  }
+};
+
+export const isLoggedIn = () => {
+  return !!localStorage.getItem("accessToken");
+};
+
+export const logout = async () => {
+  try {
+    await api.post("/auth/logout"); // backend logout
+  } catch (e) {console.log(e.data)}
+
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("role");
+};
+
+export const registerUser = async (userData) => {
+  try {
+    const res = await api.post("/auth/register", userData);
+    return res.data;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+};
+

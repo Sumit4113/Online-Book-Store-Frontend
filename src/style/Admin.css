@@ -1,0 +1,104 @@
+.adminPage {
+  padding: 60px 24px;
+  background: #ececec;
+  min-height: 100vh;
+}
+
+.adminTitle {
+  text-align: center;
+  font-size: 36px;
+  color: #142d4c;
+  margin-bottom: 40px;
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+
+.statCard {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.statCard h3 {
+  font-size: 16px;
+  color: #385170;
+}
+
+.statCard p {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.statCard.paid p {
+  color: #2ecc71;
+}
+
+.statCard.unpaid p {
+  color: #e74c3c;
+}
+
+/* Table */
+.tableCard {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.tableCard h2 {
+  margin-bottom: 20px;
+  color: #142d4c;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f5f5f5;
+}
+
+th, td {
+  padding: 14px;
+  text-align: left;
+}
+
+th {
+  font-size: 14px;
+  color: #555;
+}
+
+tr:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+/* Status badge */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.paid {
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+}
+
+.status.unpaid {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}

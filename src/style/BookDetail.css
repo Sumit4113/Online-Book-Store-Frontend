@@ -1,0 +1,111 @@
+.bookDetailsPage {
+  padding: 80px 24px;
+  background-color: #ececec;
+}
+
+/* MAIN SECTION */
+.DbookMain {
+  max-width: 1200px;
+  margin: 0 auto ;
+  display: flex;
+  gap: 40px;
+}
+
+.DbookCover {
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.DbookInfo {
+  flex: 1;
+}
+
+.DbookTitle {
+  font-size: 36px;
+  color: #142d4c;
+}
+
+.DbookAuthor {
+  color: #385170;
+  margin: 10px 0;
+}
+
+.Drating {
+  margin: 12px 0;
+}
+
+.Dprice {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.Dactions {
+  display: flex;
+  gap: 16px;
+}
+
+.DprimaryBtn {
+  padding: 12px 28px;
+  background: #142d4c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.DsecondaryBtn {
+  padding: 12px 28px;
+  background: white;
+  border: 2px solid #142d4c;
+  color: #142d4c;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* COMMON SECTION */
+.Dsection {
+  margin-top: 30px;
+  max-width: 1200px;
+ 
+}
+
+.Dsection h2 {
+  margin-bottom: 20px;
+  color: #142d4c;
+}
+
+/* REVIEWS */
+.Dreview {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.DreviewName {
+  font-weight: bold;
+}
+
+/* RECOMMENDED */
+.DrecommendGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.DrecommendCard {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.DfakeImg {
+  height: 140px;
+  background: linear-gradient(135deg, #9fd3c7, #385170);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}

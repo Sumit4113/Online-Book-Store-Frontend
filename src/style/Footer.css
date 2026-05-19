@@ -1,0 +1,140 @@
+.footer {
+  background-color: #142d4c;
+  color:  #ececec;
+  padding: 60px 24px 20px;
+  margin-top: 60px;
+ 
+}
+
+.footerContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.columnTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--light-bg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.columnSubtitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--light-bg);
+  margin-bottom: 12px;
+}
+
+.columnText {
+  color: rgba(236, 236, 236, 0.8);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.link{
+    color: rgba(236, 236, 236, 0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.link:hover {
+  color: #9fd3c7;
+  transform: translateX(4px);
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: rgba(236, 236, 236, 0.8);
+  font-size: 13px;
+}
+
+.contactItem svg {
+  color: var(--accent-teal);
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.socialSection {
+  border-top: 1px solid rgba(159, 211, 199, 0.2);
+  border-bottom: 1px solid rgba(159, 211, 199, 0.2);
+  padding: 32px 0;
+  margin: 32px 0;
+}
+
+.socialTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ececec;
+  margin-bottom: 16px;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+.socialLink {
+   width: 44px;
+   height: 44px;
+   border-radius: 50%;
+   background-color: rgba(159, 211, 199, 0.15);
+   color:  #9fd3c7;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transition:  all 0.3s ease;
+   border: none;
+   cursor: pointer;
+   text-decoration: none;
+   
+}
+ 
+.socialLink:hover {
+  background-color: var(--accent-teal);
+  color: var(--navy-blue);
+  transform: translateY(-4px);
+}
+
+.bottomSection {
+  text-align: center;
+  padding: 20px 0;
+  color: rgba(236, 236, 236, 0.6);
+  font-size: 14px;
+  border-top: 1px solid rgba(159, 211, 199, 0.1);
+}
