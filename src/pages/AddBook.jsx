@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../style/AddBook.css";
+import api from "../auth/Api";
 
 const AddBook = () => {
   const [book, setBook] = useState({
@@ -44,10 +45,11 @@ const AddBook = () => {
     });
 
     try {
-      const response = await fetch("http://localhost:8080/book/addnew", {
-        method: "POST",
-        body: formData
-      });
+    const response = await api.post("/book/addnew", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
 
       const data = await response.json();
       console.log("Saved:", data);

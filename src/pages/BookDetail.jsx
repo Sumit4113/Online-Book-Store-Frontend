@@ -68,6 +68,7 @@ const handleAddToWatchlist = async (bookId) => {
     setLoadingWatchlist(false);
   }
 };
+
   return (
     <section className="bookDetailsPage">
       <div className="DbookMain">
@@ -91,7 +92,7 @@ const handleAddToWatchlist = async (bookId) => {
             <button
               className="DprimaryBtn"
               onClick={() => {
-                if (book.mode === "free") {
+                if (book.mode?.toUpperCase() === "FREE") {
                   navigate(`/read-book/${book.id}`);
                 } else {
                   // 🔐 check login
@@ -105,7 +106,7 @@ const handleAddToWatchlist = async (bookId) => {
                 }
               }}
             >
-              {book.mode === "free" ? "📖 Read Now" : "💳 Buy Now"}
+              {book.mode?.toUpperCase() === "FREE"? "📖 Read Now" : "💳 Buy Now"}
             </button>
             <button className="DprimaryBtn" onClick={() => handleAddToWatchlist(book.id)}>
               Add to Watchlist

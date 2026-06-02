@@ -13,6 +13,18 @@ export const loginUser = async (loginData) => {
     // (if you add subscription later)
     // localStorage.setItem("isSubscribed", data.user.isSubscribed);
 
+    // STORE USERNAME
+    localStorage.setItem(
+      "username",
+      data.userResponse.userName
+    );
+
+    // STORE USER ID
+    localStorage.setItem(
+      "userId",
+      data.userResponse.userId
+    );
+
     return data;
   } catch (err) {
     console.error("LOGIN ERROR:", err.response?.data || err.message);
@@ -25,12 +37,23 @@ export const isLoggedIn = () => {
 };
 
 export const logout = async () => {
+
   try {
-    await api.post("/auth/logout"); // backend logout
-  } catch (e) {console.log(e.data)}
+
+    await api.post("/auth/logout");
+    localStorage.clear();
+  } catch (e) {
+
+    console.log(e);
+
+  }
 
   localStorage.removeItem("accessToken");
   localStorage.removeItem("role");
+  localStorage.removeItem("username");
+  localStorage.removeItem("userId");
+
+  window.location.href = "/login";
 };
 
 export const registerUser = async (userData) => {
@@ -42,4 +65,6 @@ export const registerUser = async (userData) => {
     return null;
   }
 };
+
+
 

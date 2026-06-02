@@ -2,28 +2,53 @@ import React, { useEffect, useState } from "react";
 import "../style/Navbar.css";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import api from "../auth/Api";
-import { isLoggedIn } from "../auth/AuthApi";
+import { isLoggedIn, logout } from "../auth/AuthApi";
 
 function Navbar() {
 
 	const navigate = useNavigate();
 
+	const [keyword, setKeyword] = useState("");
+
+
+	const handleSearch = () => {
+
+		if (keyword.trim()) {
+
+			navigate(
+				`/search/${keyword}`
+			);
+
+		}
+	};
+
 	const username = localStorage.getItem("username");
 
 	const handleLogout = () => {
-		localStorage.removeItem("accessToken");
-		localStorage.removeItem("role");
-		localStorage.removeItem("username");
-		navigate("/login");
+		logout();
 	};
 
 	const [count, setCount] = useState(0);
 
+	const location = useLocation();
+
 	useEffect(() => {
-		api.get("/watchlist")
-			.then(res => setCount(res.data.length));
-	}, []);
+
+		if (isLoggedIn()) {
+
+			api.get("/watchlist", {
+				headers: {
+					Authorization:
+						`Bearer ${localStorage.getItem("accessToken")}`
+				}
+			})
+				.then(res => setCount(res.data.length))
+				.catch(err => console.log(err));
+		}
+
+	}, [location]);
 
 	return (
 
@@ -67,11 +92,19 @@ function Navbar() {
 							<path d="M12 12L16 16" stroke="currentColor" />
 						</svg>
 
-						<input className="searchInput" type="text" placeholder="Search bar" />
+						
+						<input className="searchInput" type="text" placeholder="Search bar" value={keyword}onChange={(e) =>
+								setKeyword(e.target.value)
+							}
+						/>
+
+						<button className="searchBtn" onClick={handleSearch}>
+							Search
+						</button>
 					</div>
 				</div>
 
-				{/* Icons */}
+				{/* heart Icons */}
 				<div className="iconGroup">
 					{/* Watchlist Icon */}
 					<button className="iconBtn" title="Watchlist" onClick={() => navigate("/watchlist")}>

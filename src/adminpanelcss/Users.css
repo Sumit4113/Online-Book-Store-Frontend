@@ -1,0 +1,62 @@
+.users-container {
+  padding: 20px;
+}
+
+.users-header {
+  margin-bottom: 25px;
+}
+
+.users-header h2 {
+  color: #1e293b;
+}
+
+.users-table {
+  background-color: white;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: #1e293b;
+  color: white;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+}
+
+tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.user-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-user-btn {
+  border: none;
+  padding: 8px 14px;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.block-user-btn {
+  border: none;
+  padding: 8px 14px;
+  background-color: #ef4444;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+

@@ -1,101 +1,172 @@
 .add-book-container {
-  max-width: 500px;
-  width: 100%;
-  margin: 40px auto;
-  padding: 25px;
-  background-color: #f9f9f9;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
 }
 
 .add-book-container h2 {
-  text-align: center;
-  margin-bottom: 20px;
+    text-align: center;
+    color: var(--navy-blue);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.book-forms fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
 .book-forms {
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .book-forms input,
 .book-forms textarea {
-  width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 15px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.book-forms input:focus,
+.book-forms textarea:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 4px rgba(159, 211, 199, 0.2);
 }
 
 .book-forms textarea {
-  height: 100px;
-  resize: none;
+    min-height: 120px;
+    resize: vertical;
 }
 
-.book-forms button {
-  padding: 10px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  width: 200px;        /* give fixed width */
-  margin: 0 auto;      /* center horizontally */
+.book-forms select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    font-size: 15px;
+    background: white;
+    transition: 0.3s;
 }
 
-.book-forms button:hover {
-  background-color: #0056b3;
+.book-forms select:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 4px rgba(159, 211, 199, 0.2);
 }
+
+/* Upload Sections */
 
 .file-group {
-  margin-bottom: 15px;
-  padding: 10px;
-  border-radius: 8px;
-  width: 100%;
-  box-sizing: border-box;
+    padding: 18px;
+    border-radius: 15px;
+    transition: 0.3s ease;
 }
 
-/* Different styles */
 .image-box {
-  border: 2px solid #28a745;
-  background-color: #eafaf1;
+    border: 2px dashed var(--accent-teal);
+    background: rgba(159, 211, 199, 0.08);
 }
 
 .pdf-box {
-  border: 2px solid #dc3545;
-  background-color: #fdecea;
+    border: 2px dashed var(--navy-blue);
+    background: rgba(20, 40, 80, 0.05);
 }
 
 .file-group label {
-  font-weight: bold;
-  display: block;
-  margin-bottom: 5px;
+    display: block;
+    color: var(--navy-blue);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
 
+.file-group input[type="file"] {
+    border: none;
+    padding: 0;
+    background: transparent;
 }
 
 .file-name {
-  font-size: 14px;
-  margin-top: 5px;
+    margin-top: 10px;
+    color: #555;
+    font-size: 14px;
 }
 
 .preview-img {
-  width: 100px;
-  margin-top: 10px;
-  border-radius: 5px;
+    margin-top: 15px;
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
+
+/* Submit Button */
+
+.book-forms button {
+    width: 220px;
+    margin: 20px auto 0;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy-blue);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.book-forms button:hover {
+    background: var(--accent-teal);
+    color: var(--navy-blue);
+    transform: translateY(-2px);
+}
+
+.book-forms button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Loader */
+
 .loader {
-  margin: 15px 0;
-  padding: 10px;
-  background: #e3f2fd;
-  color: #0d47a1;
-  text-align: center;
-  border-radius: 6px;
-  font-weight: bold;
+    margin: 15px 0;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    background: rgba(159, 211, 199, 0.15);
+    color: var(--navy-blue);
+    font-weight: 600;
 }
-.fieldset {
-  border: none;
-  padding: 0;
-  margin: 0;
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .add-book-container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .add-book-container h2 {
+        font-size: 1.7rem;
+    }
+
+    .book-forms button {
+        width: 100%;
+    }
 }

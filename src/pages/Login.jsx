@@ -6,8 +6,8 @@ import "../style/Auth.css";
 import { loginUser } from "../auth/AuthApi";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [userEmail, setEmail] = useState("");
+  const [userPassword, setPassword] = useState("");
   const navigate = useNavigate();
 
 
@@ -15,7 +15,7 @@ export default function Login() {
     e.preventDefault();
 
     try {
-      const data = await loginUser({ email, password });
+      const data = await loginUser({ userEmail, userPassword });
 
       if (!data) {
         alert("Invalid credentials");
@@ -48,17 +48,17 @@ export default function Login() {
         <p className="authSub">Login to continue</p>
 
         <input
-          type="email"
+          type="userEmail"
           placeholder="Email address"
-          value={email}
+          value={userEmail}
           onChange={(e) => setEmail(e.target.value)}
           required
         />
 
         <input
-          type="password"
+          type="userPassword"
           placeholder="Password"
-          value={password}
+          value={userPassword}
           onChange={(e) => setPassword(e.target.value)}
           required
         />

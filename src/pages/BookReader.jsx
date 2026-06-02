@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
 import "../style/BookReader.css";
+import api from "../auth/Api";
 
 const BookReader = () => {
   const { id } = useParams();
@@ -12,16 +12,64 @@ const BookReader = () => {
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    axios
-      .get(`http://localhost:8080/books/${id}`)
-      .then((res) => {
-        setBook(res.data);
+
+    const loadBook = async () => {
+
+
+      try {
+
+        // First get book details
+        const bookRes = await api.get(`/books/${id}`);
+
+        console.log("BOOK RESPONSE =", bookRes.data);
+
+        const bookData = bookRes.data;
+
+        console.log(book);
+
+        // If book is FREE, allow reading
+        if (bookData.mode?.toUpperCase() === "FREE") {
+
+          setBook(bookData);
+          setLoading(false);
+          return;
+        }
+
+        // If PAID, check purchase
+        const purchaseRes = await api.get(
+          `/payment/purchase/check/${id}`
+        );
+
+        if (purchaseRes.data === true) {
+
+          setBook(bookData);
+
+        } else {
+
+          alert("Please purchase this book first");
+          navigate(`/payment/${id}`);
+          return;
+
+        }
+
+      } catch (error) {
+
+        console.log(error);
+        navigate("/");
+
+      } finally {
+
         setLoading(false);
-      })
-      .catch(() => {
-        setLoading(false);
-      });
-  }, [id]);
+
+      }
+
+
+    };
+
+    loadBook();
+
+  }, [id, navigate]);
+
 
   if (loading) return <h2 className="center">Loading Book...</h2>;
   if (!book) return <h2 className="center">Book not found ❌</h2>;
@@ -50,11 +98,11 @@ const BookReader = () => {
               {darkMode ? "☀ Light" : "🌙 Dark"}
             </button>
 
-            <a href={book.pdf} target="_blank" rel="noreferrer">
+            <a href={book.bookPdf} target="_blank" rel="noreferrer">
               🔗 Open
             </a>
 
-            <a href={book.pdf} download>
+            <a href={book.bookPdf} download>
               ⬇ Download
             </a>
           </div>
@@ -62,7 +110,7 @@ const BookReader = () => {
 
         {/* 🔹 PDF Viewer */}
         <iframe
-          src={`https://docs.google.com/gview?url=${book.pdf}&embedded=true`}
+          src={`https://docs.google.com/gview?url=${book.bookPdf}&embedded=true`}
           className="pdf-frame"
           title="reader"
         ></iframe>

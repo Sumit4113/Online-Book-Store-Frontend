@@ -1,210 +1,207 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import "../style/Payment.css";
+import api from "../auth/Api";
 
 export default function Payment() {
 
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  // Selected payment method
   const [paymentMethod, setPaymentMethod] = useState("UPI");
-
-  // Loading state
   const [loading, setLoading] = useState(false);
+  const [book, setBook] = useState(null);
+  const [loadingBook, setLoadingBook] = useState(true);
 
-  // Dummy Book Data
-  const book = {
-    title: `Book Title #${id}`,
-    author: "Author Name",
-    price: 399,
-    image: "https://picsum.photos/200"
-  };
+  useEffect(() => {
 
-  // Payment Handler
+    api.get(`/books/${id}`)
+      .then((response) => {
+        setBook(response.data);
+        setLoadingBook(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setLoadingBook(false);
+      });
+
+  }, [id]);
+
+  if (loadingBook) return <h2>Loading...</h2>;
+  if (!book) return <h2>Book not found</h2>;
+
   const handlePayment = async () => {
 
     try {
 
       setLoading(true);
 
-      // STEP 1 → Create Order from Backend
-      const response = await fetch(
-        "http://localhost:8080/payment/create-order",
+      const userId = localStorage.getItem("userId");
+
+      if (!userId) {
+        alert("Please login again");
+        return;
+      }
+
+      const orderResponse = await api.post(
+        "/payment/create-order",
         {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            amount: book.price
-          })
+          userId,
+          bookId: book.id,
+          amount: Number(book.price)
         }
       );
 
-      const order = await response.json();
+      const order = orderResponse.data;
 
-      console.log("ORDER RESPONSE:", order);
-
-      // STEP 2 → Razorpay Config
       const options = {
-
-        key: "rzp_test_xxxxxxxxx",
-
+        key: "rzp_test_Sq5WKpvdz2m2uL",
         amount: order.amount,
-
         currency: order.currency,
-
         name: "Online Book Store",
-
         description: "Book Purchase",
-
-        image: "https://cdn-icons-png.flaticon.com/512/10433/10433049.png",
-
         order_id: order.id,
 
         handler: async function (response) {
 
-          console.log("PAYMENT SUCCESS:", response);
+          try {
 
-          // STEP 3 → Verify Payment
-          const verifyResponse = await fetch(
-            "http://localhost:8080/payment/verify",
-            {
-              method: "POST",
+            const verifyResponse = await api.post(
+              "/payment/verify",
+              {
+                razorpayOrderId:
+                  response.razorpay_order_id,
 
-              headers: {
-                "Content-Type": "application/json"
-              },
+                razorpayPaymentId:
+                  response.razorpay_payment_id,
 
-              body: JSON.stringify(response)
+                razorpaySignature:
+                  response.razorpay_signature
+              }
+            );
+
+            if (verifyResponse.status === 200) {
+
+              alert("✅ Payment Successful");
+
+              navigate(`/bookreader/${book.id}`);
             }
-          );
 
-          const verifyData = await verifyResponse.text();
+          } catch (error) {
 
-          alert("✅ Payment Successful");
+            console.log(error);
 
-          console.log(verifyData);
+            alert("Payment Verification Failed");
+          }
         },
 
         prefill: {
-          name: "Sumit",
-          email: "sumit@example.com",
-          contact: "9999999999"
+          name: "Customer"
         },
 
         theme: {
-          color: "#121212"
+          color: "#4f46e5"
         }
       };
 
-      // STEP 4 → Open Razorpay
-      const razorpay = new window.Razorpay(options);
+      const razorpay =
+        new window.Razorpay(options);
 
       razorpay.open();
 
     } catch (error) {
 
-      console.error(error);
+      console.log(error);
 
-      alert("❌ Payment Failed");
+      alert("Payment Failed");
 
     } finally {
 
       setLoading(false);
-
     }
   };
 
   return (
-
     <section className="paymentPage">
 
-      <h1 className="pageTitle">Checkout</h1>
+      <div className="paymentCard">
 
-      {/* Book Summary */}
-      <div className="summaryCard">
+        <h1>Checkout</h1>
 
-        <img src={book.image} alt="book" />
+        <div className="summaryCard">
 
-        <div>
+          <img
+            src={book.bookImage}
+            alt={book.title}
+          />
 
-          <h2>{book.title}</h2>
+          <div>
+            <h2>{book.title}</h2>
+            <p>{book.author}</p>
 
-          <p>{book.author}</p>
-
-          <span className="price">
-            ₹{book.price}
-          </span>
+            <span className="price">
+              ₹{book.price}
+            </span>
+          </div>
 
         </div>
 
+        <div className="paymentMethods">
+
+          <h3>Payment Method</h3>
+
+          <label className="method">
+            <input
+              type="radio"
+              checked={paymentMethod === "CARD"}
+              onChange={() =>
+                setPaymentMethod("CARD")
+              }
+            />
+            Credit / Debit Card
+          </label>
+
+          <label className="method">
+            <input
+              type="radio"
+              checked={paymentMethod === "UPI"}
+              onChange={() =>
+                setPaymentMethod("UPI")
+              }
+            />
+            UPI
+          </label>
+
+          <label className="method">
+            <input
+              type="radio"
+              checked={paymentMethod === "NETBANKING"}
+              onChange={() =>
+                setPaymentMethod("NETBANKING")
+              }
+            />
+            Net Banking
+          </label>
+
+        </div>
+
+        <button
+          className="payBtn"
+          onClick={handlePayment}
+          disabled={loading}
+        >
+          {
+            loading
+              ? "Processing..."
+              : `Pay ₹${book.price}`
+          }
+        </button>
+
+        <p className="secureNote">
+          🔒 Secure Payment via Razorpay
+        </p>
+
       </div>
-
-      {/* Payment Methods */}
-      <div className="paymentMethods">
-
-        <h3>Select Payment Method</h3>
-
-        <label className="method">
-
-          <input
-            type="radio"
-            name="pay"
-            checked={paymentMethod === "CARD"}
-            onChange={() => setPaymentMethod("CARD")}
-          />
-
-          💳 Credit / Debit Card
-
-        </label>
-
-        <label className="method">
-
-          <input
-            type="radio"
-            name="pay"
-            checked={paymentMethod === "UPI"}
-            onChange={() => setPaymentMethod("UPI")}
-          />
-
-          📱 UPI (GPay / PhonePe)
-
-        </label>
-
-        <label className="method">
-
-          <input
-            type="radio"
-            name="pay"
-            checked={paymentMethod === "NETBANKING"}
-            onChange={() => setPaymentMethod("NETBANKING")}
-          />
-
-          🏦 Net Banking
-
-        </label>
-
-      </div>
-
-      {/* Pay Button */}
-      <button
-        className="payBtn"
-        onClick={handlePayment}
-        disabled={loading}
-      >
-
-        {
-          loading
-            ? "Processing..."
-            : `Pay ₹${book.price}`
-        }
-
-      </button>
-
-      <p className="secureNote">
-        🔒 100% Secure Payment
-      </p>
 
     </section>
   );

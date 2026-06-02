@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react"
 import "../style/BookCard.css";
-import { Link } from "react-router-dom";
-
-import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../auth/Api";
 
 export default function BookCard() {
 
     const [data, setData] = useState([]);
 
+    const navigate = useNavigate();
+
     useEffect(() => {
         const getData = async () => {
-            const response = await axios.get("http://localhost:8080/books/getAllBooks"); 
+            const response = await api.get("/books/getAllBooks");
             console.log("RAW RESPONSE:", response.data);
             console.log("IS ARRAY:", Array.isArray(response.data));
             setData(response.data);
@@ -41,6 +42,12 @@ export default function BookCard() {
             {Object.keys(booksByGenre).map((genre) => (
 
                 <div key={genre}>
+                    {/* <button
+                        className="show-more-btn"
+                        onClick={() => navigate(`/genre/${genre}`)}
+                    >
+                        Show More →
+                    </button> */}
                     <h2 className="genreTitle">{genre}</h2>
                     <div className="bookContainer">
                         <div className="bookGrid">
@@ -49,7 +56,7 @@ export default function BookCard() {
                                     <div className="bookImage">
                                         <img src={item.bookImage} alt={item.title} />
                                         <span className="genreTag">{item.genre}</span>
-                                      
+
                                     </div>
                                     <div className="bookInfo">
                                         <h3 className="bookTitle">{item.title}</h3>
@@ -60,7 +67,7 @@ export default function BookCard() {
                                             <span className="reviewCount">(245 reviews)</span>
                                         </div>
                                         <div className="belowFooter">
-                                            <span className="price">₹{item.price}</span>
+                                            <span className="price">{item.price}</span>
                                             <Link to={`/bookDetail/${item.id}`}>
 
                                                 <button className="cartBtn">
