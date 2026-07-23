@@ -157,6 +157,7 @@ function Navbar() {
 						{isLoggedIn() && (
 							<div className="profileDropdown">
 								<p onClick={() => navigate("/profile")}>Profile</p>
+								<p onClick={handleLogout}>PaidBooks</p>
 								<p onClick={handleLogout}>Logout</p>
 							</div>
 						)}

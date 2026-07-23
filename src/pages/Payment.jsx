@@ -8,7 +8,7 @@ export default function Payment() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [paymentMethod, setPaymentMethod] = useState("UPI");
+
   const [loading, setLoading] = useState(false);
   const [book, setBook] = useState(null);
   const [loadingBook, setLoadingBook] = useState(true);
@@ -84,7 +84,7 @@ export default function Payment() {
 
               alert("✅ Payment Successful");
 
-              navigate(`/bookreader/${book.id}`);
+              navigate(`/read-book/${book.id}`);
             }
 
           } catch (error) {
@@ -126,7 +126,12 @@ export default function Payment() {
 
       <div className="paymentCard">
 
-        <h1>Checkout</h1>
+        <div className="paymentHeader">
+          <h1>Complete Your Purchase</h1>
+          <p>
+            Securely purchase this book and start reading instantly.
+          </p>
+        </div>
 
         <div className="summaryCard">
 
@@ -135,53 +140,76 @@ export default function Payment() {
             alt={book.title}
           />
 
-          <div>
-            <h2>{book.title}</h2>
-            <p>{book.author}</p>
+          <div className="summaryInfo">
 
-            <span className="price">
-              ₹{book.price}
+            <span className="bookTag">
+              {book.genre}
             </span>
+
+            <h2>{book.title}</h2>
+
+            <p className="author">
+              by {book.author}
+            </p>
+
+            <div className="priceSection">
+
+              <span className="priceLabel">
+                Price
+              </span>
+
+              <span className="price">
+                ₹{book.price}
+              </span>
+
+            </div>
+
           </div>
 
         </div>
 
         <div className="paymentMethods">
 
-          <h3>Payment Method</h3>
+          <h3>Payment Information</h3>
 
-          <label className="method">
-            <input
-              type="radio"
-              checked={paymentMethod === "CARD"}
-              onChange={() =>
-                setPaymentMethod("CARD")
-              }
-            />
-            Credit / Debit Card
-          </label>
+          <div className="method">
 
-          <label className="method">
-            <input
-              type="radio"
-              checked={paymentMethod === "UPI"}
-              onChange={() =>
-                setPaymentMethod("UPI")
-              }
-            />
-            UPI
-          </label>
+            <div className="methodIcon">
+              💳
+            </div>
 
-          <label className="method">
-            <input
-              type="radio"
-              checked={paymentMethod === "NETBANKING"}
-              onChange={() =>
-                setPaymentMethod("NETBANKING")
-              }
-            />
-            Net Banking
-          </label>
+            <div>
+
+              <h4>Razorpay Secure Checkout</h4>
+
+              <p>
+                This project uses Razorpay Test Mode.
+                Complete the payment using the Razorpay test flow
+                to unlock this book permanently.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div className="orderSummary">
+
+          <div>
+            <span>Book Price</span>
+            <span>₹{book.price}</span>
+          </div>
+
+          <div>
+            <span>Delivery</span>
+            <span>Free</span>
+          </div>
+
+          <div className="totalRow">
+            <span>Total</span>
+            <span>₹{book.price}</span>
+          </div>
 
         </div>
 
@@ -190,15 +218,15 @@ export default function Payment() {
           onClick={handlePayment}
           disabled={loading}
         >
-          {
-            loading
-              ? "Processing..."
-              : `Pay ₹${book.price}`
-          }
+
+          {loading
+            ? "Processing Payment..."
+            : `Pay ₹${book.price}`}
+
         </button>
 
         <p className="secureNote">
-          🔒 Secure Payment via Razorpay
+          🔒 Your payment is processed securely by Razorpay.
         </p>
 
       </div>

@@ -1,140 +1,146 @@
+/* ===========================
+   Footer
+=========================== */
+
 .footer {
-  background-color: #142d4c;
-  color:  #ececec;
-  padding: 60px 24px 20px;
-  margin-top: 60px;
- 
+  background: linear-gradient(180deg, #142d4c 0%, #102540 100%);
+  color: #ececec;
+  padding: 45px 20px 20px;
+  margin-top: 70px;
 }
 
 .footerContainer {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
+/* ===========================
+   About Section
+=========================== */
+
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 32px;
-  margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
 }
 
 .column {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  text-align: center;
+  max-width: 650px;
 }
 
 .columnTitle {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--light-bg);
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 8px;
-}
-
-.columnSubtitle {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--light-bg);
-  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 18px;
 }
 
 .columnText {
+  font-size: 15px;
+  line-height: 1.8;
   color: rgba(236, 236, 236, 0.8);
-  line-height: 1.6;
-  font-size: 14px;
 }
 
-.list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.link{
-    color: rgba(236, 236, 236, 0.8);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 14px;
-    display: inline-block;
-}
-
-.link:hover {
-  color: #9fd3c7;
-  transform: translateX(4px);
-}
-
-.contactInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.contactItem {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  color: rgba(236, 236, 236, 0.8);
-  font-size: 13px;
-}
-
-.contactItem svg {
-  color: var(--accent-teal);
-  flex-shrink: 0;
-  margin-top: 2px;
-  width: 18px;
-  height: 18px;
-}
+/* ===========================
+   Social Section
+=========================== */
 
 .socialSection {
-  border-top: 1px solid rgba(159, 211, 199, 0.2);
-  border-bottom: 1px solid rgba(159, 211, 199, 0.2);
-  padding: 32px 0;
-  margin: 32px 0;
+  border-top: 1px solid rgba(159, 211, 199, 0.15);
+  border-bottom: 1px solid rgba(159, 211, 199, 0.15);
+  padding: 24px 0;
+  text-align: center;
 }
 
 .socialTitle {
-  font-size: 16px;
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 18px;
   font-weight: 600;
-  color: #ececec;
-  margin-bottom: 16px;
 }
 
 .socialLinks {
   display: flex;
-  gap: 20px;
-  justify-content: flex-start;
+  justify-content: center;
+  gap: 18px;
 }
 
 .socialLink {
-   width: 44px;
-   height: 44px;
-   border-radius: 50%;
-   background-color: rgba(159, 211, 199, 0.15);
-   color:  #9fd3c7;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   transition:  all 0.3s ease;
-   border: none;
-   cursor: pointer;
-   text-decoration: none;
-   
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(159, 211, 199, 0.12);
+  color: #9fd3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
- 
+
+.socialLink svg {
+  width: 20px;
+  height: 20px;
+}
+
 .socialLink:hover {
-  background-color: var(--accent-teal);
-  color: var(--navy-blue);
-  transform: translateY(-4px);
+  background: #9fd3c7;
+  color: #142d4c;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(159, 211, 199, 0.35);
 }
+
+/* ===========================
+   Bottom Section
+=========================== */
 
 .bottomSection {
   text-align: center;
-  padding: 20px 0;
-  color: rgba(236, 236, 236, 0.6);
-  font-size: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
   border-top: 1px solid rgba(159, 211, 199, 0.1);
+}
+
+.bottomSection p {
+  font-size: 14px;
+  color: rgba(236, 236, 236, 0.65);
+  letter-spacing: 0.4px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 35px 16px 18px;
+  }
+
+  .columnTitle {
+    font-size: 24px;
+  }
+
+  .columnText {
+    font-size: 14px;
+  }
+
+  .socialLinks {
+    gap: 14px;
+  }
+
+  .socialLink {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bottomSection p {
+    font-size: 13px;
+  }
 }

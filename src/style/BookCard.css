@@ -6,8 +6,8 @@
 
 .header {
   display: flex;
-  flex-direction: column;  
-  align-items: center;      
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   margin-bottom: 48px;
 }
@@ -212,4 +212,53 @@
 .cartBtn:hover {
   background-color: var(--dark-blue);
   transform: translateY(-2px);
+}
+
+.showMoreContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.show-more-btn {
+  background: linear-gradient(135deg, #385170, #142d4c);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(20, 45, 76, 0.2);
+}
+
+.show-more-btn:hover {
+  background: linear-gradient(135deg, #9fd3c7, #6db7a8);
+  color: #142d4c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(20, 45, 76, 0.25);
+}
+
+.show-more-btn:active {
+  transform: translateY(0);
+}
+
+.show-more-btn::after {
+  content: " →";
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.show-more-btn:hover::after {
+  transform: translateX(5px);
+}
+
+.genreHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
 }

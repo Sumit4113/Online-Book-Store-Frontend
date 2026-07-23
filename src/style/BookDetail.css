@@ -1,111 +1,342 @@
 .bookDetailsPage {
-  padding: 80px 24px;
-  background-color: #ececec;
+    background: #ececec;
+    min-height: 100vh;
+    padding: 80px 30px;
 }
 
-/* MAIN SECTION */
+/* ===========================
+   Main Layout
+=========================== */
+
 .DbookMain {
-  max-width: 1200px;
-  margin: 0 auto ;
-  display: flex;
-  gap: 40px;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
 }
+
+/* ===========================
+   Book Cover
+=========================== */
 
 .DbookCover {
-  width: 300px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 330px;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 16px;
+
+    box-shadow: 0 12px 30px rgba(20,45,76,.18);
+
+    transition: .35s;
 }
 
-.DbookInfo {
-  flex: 1;
+.DbookCover:hover{
+    transform: translateY(-8px);
 }
 
-.DbookTitle {
-  font-size: 36px;
-  color: #142d4c;
+/* ===========================
+   Right Side
+=========================== */
+
+.DbookInfo{
+    flex:1;
 }
 
-.DbookAuthor {
-  color: #385170;
-  margin: 10px 0;
+.DbookTitle{
+    font-size:42px;
+    color:#142d4c;
+    margin-bottom:10px;
+    line-height:1.2;
 }
 
-.Drating {
-  margin: 12px 0;
+.DbookAuthor{
+    color:#385170;
+    font-size:18px;
+    margin-bottom:20px;
 }
 
-.Dprice {
-  font-size: 24px;
-  font-weight: bold;
-  margin: 20px 0;
+/* Rating */
+
+.Drating{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    margin-bottom:20px;
+
+    color:#ffc107;
+
+    font-size:18px;
 }
 
-.Dactions {
-  display: flex;
-  gap: 16px;
+.Drating span{
+
+    color:#385170;
+    font-size:15px;
 }
 
-.DprimaryBtn {
-  padding: 12px 28px;
-  background: #142d4c;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+/* Price */
+
+.Dprice{
+
+    font-size:34px;
+
+    color:#142d4c;
+
+    font-weight:bold;
+
+    margin-bottom:30px;
 }
 
-.DsecondaryBtn {
-  padding: 12px 28px;
-  background: white;
-  border: 2px solid #142d4c;
-  color: #142d4c;
-  border-radius: 8px;
-  cursor: pointer;
+/* ===========================
+   Buttons
+=========================== */
+
+.Dactions{
+
+    display:flex;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:35px;
 }
 
-/* COMMON SECTION */
-.Dsection {
-  margin-top: 30px;
-  max-width: 1200px;
- 
+.DprimaryBtn{
+
+    background:#142d4c;
+
+    color:#fff;
+
+    border:none;
+
+    padding:14px 34px;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
 }
 
-.Dsection h2 {
-  margin-bottom: 20px;
-  color: #142d4c;
+.DprimaryBtn:hover{
+
+    background:#385170;
+
+    transform:translateY(-3px);
 }
 
-/* REVIEWS */
-.Dreview {
-  background: white;
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 12px;
+.DsecondaryBtn{
+
+    background:#fff;
+
+    color:#142d4c;
+
+    border:2px solid #142d4c;
+
+    padding:14px 34px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s;
 }
 
-.DreviewName {
-  font-weight: bold;
+.DsecondaryBtn:hover{
+
+    background:#9fd3c7;
+
+    border-color:#9fd3c7;
 }
 
-/* RECOMMENDED */
-.DrecommendGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 24px;
+/* ===========================
+   Description
+=========================== */
+
+.Dsection{
+
+    margin-top:35px;
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:14px;
+
+    box-shadow:0 6px 18px rgba(20,45,76,.08);
 }
 
-.DrecommendCard {
-  background: white;
-  padding: 16px;
-  border-radius: 12px;
-  text-align: center;
-  cursor: pointer;
+.Dsection h2{
+
+    color:#142d4c;
+
+    margin-bottom:18px;
+
+    font-size:26px;
 }
 
-.DfakeImg {
-  height: 140px;
-  background: linear-gradient(135deg, #9fd3c7, #385170);
-  border-radius: 8px;
-  margin-bottom: 10px;
+.Dsection p{
+
+    color:#555;
+
+    line-height:1.8;
+
+    font-size:16px;
+}
+
+/* ===========================
+   Reviews
+=========================== */
+
+.Dreview{
+
+    background:#fff;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 5px 15px rgba(20,45,76,.08);
+}
+
+.DreviewName{
+
+    font-weight:bold;
+
+    color:#142d4c;
+
+    margin-bottom:10px;
+}
+
+/* ===========================
+   Recommended
+=========================== */
+
+.DrecommendGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+
+    gap:24px;
+
+    margin-top:25px;
+}
+
+.DrecommendCard{
+
+    background:#fff;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 4px 15px rgba(20,45,76,.08);
+}
+
+.DrecommendCard:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 12px 25px rgba(20,45,76,.15);
+}
+
+.DfakeImg{
+
+    height:220px;
+
+    width:100%;
+
+    object-fit:cover;
+
+    background:linear-gradient(135deg,#9fd3c7,#385170);
+}
+
+.DrecommendCard h4{
+
+    padding:15px;
+
+    color:#142d4c;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:900px){
+
+.DbookMain{
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.DbookCover{
+
+    width:260px;
+
+    height:370px;
+}
+
+.DbookTitle{
+
+    font-size:32px;
+}
+
+.Dactions{
+
+    justify-content:center;
+}
+
+.Dsection{
+
+    text-align:left;
+}
+
+}
+
+@media(max-width:600px){
+
+.bookDetailsPage{
+
+    padding:50px 20px;
+}
+
+.DbookTitle{
+
+    font-size:28px;
+}
+
+.Dprice{
+
+    font-size:28px;
+}
+
+.DprimaryBtn,
+.DsecondaryBtn{
+
+    width:100%;
+}
+
 }

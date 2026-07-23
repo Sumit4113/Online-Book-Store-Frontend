@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080/",
+  baseURL: "https://onlinebookstore-22vy.onrender.com/",
   withCredentials: true
 });
 

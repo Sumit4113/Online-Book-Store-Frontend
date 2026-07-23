@@ -12,24 +12,54 @@ export default function BookDetails() {
 
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
-   const [loadingWatchlist, setLoadingWatchlist] = useState(false);
+  const [loadingWatchlist, setLoadingWatchlist] = useState(false);
+  const [isPurchased, setIsPurchased] = useState(false);
+
 
   useEffect(() => {
-    if (!id || id === "undefined") {
-      console.error("Invalid ID:", id);
 
-      return;
-    }
+    const loadBook = async () => {
 
-    api.get(`/books/${id}`) // 
-      .then(response => {
-        setBook(response.data);
-        setLoading(false);
-      })
-      .catch(error => {
+      if (!id || id === "undefined") {
+        console.error("Invalid ID:", id);
+        return;
+      }
+
+      try {
+
+        // Load book details
+        const response = await api.get(`/books/${id}`);
+        const bookData = response.data;
+
+        setBook(bookData);
+
+        // If logged in and book is PAID, check purchase
+        if (
+          isLoggedIn() &&
+          bookData.mode?.toUpperCase() === "PAID"
+        ) {
+
+          const purchaseRes = await api.get(
+            `/payment/purchase/check/${id}`
+          );
+
+          setIsPurchased(purchaseRes.data);
+        }
+
+      } catch (error) {
+
         console.error(error);
+
+      } finally {
+
         setLoading(false);
-      });
+
+      }
+
+    };
+
+    loadBook();
+
   }, [id]);
 
   if (loading) {
@@ -44,30 +74,30 @@ export default function BookDetails() {
 
 
 
-const handleAddToWatchlist = async (bookId) => {
-  if (loadingWatchlist) return; // 🚫 prevent multiple clicks
+  const handleAddToWatchlist = async (bookId) => {
+    if (loadingWatchlist) return; // 🚫 prevent multiple clicks
 
-  if (!isLoggedIn()) {
-    localStorage.setItem("redirectAfterLogin", `/bookDetail/${bookId}`);
-    localStorage.setItem("pendingAction", "watchlist");
-    localStorage.setItem("pendingBookId", bookId);
+    if (!isLoggedIn()) {
+      localStorage.setItem("redirectAfterLogin", `/bookDetail/${bookId}`);
+      localStorage.setItem("pendingAction", "watchlist");
+      localStorage.setItem("pendingBookId", bookId);
 
-    navigate("/login");
-    return;
-  }
+      navigate("/login");
+      return;
+    }
 
-  try {
-    setLoadingWatchlist(true);
+    try {
+      setLoadingWatchlist(true);
 
-    await api.post(`/watchlist/${bookId}`);
+      await api.post(`/watchlist/${bookId}`);
 
-    alert("Added to watchlist ❤️");
-  } catch (err) {
-    console.error(err);
-  } finally {
-    setLoadingWatchlist(false);
-  }
-};
+      alert("Added to watchlist ❤️");
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingWatchlist(false);
+    }
+  };
 
   return (
     <section className="bookDetailsPage">
@@ -92,21 +122,43 @@ const handleAddToWatchlist = async (bookId) => {
             <button
               className="DprimaryBtn"
               onClick={() => {
+
+                // FREE book
                 if (book.mode?.toUpperCase() === "FREE") {
                   navigate(`/read-book/${book.id}`);
+                  return;
+                }
+
+                // User not logged in
+                if (!isLoggedIn()) {
+
+                  localStorage.setItem(
+                    "redirectAfterLogin",
+                    `/payment/${book.id}`
+                  );
+
+                  navigate("/login");
+                  return;
+                }
+
+                // Already purchased
+                if (isPurchased) {
+
+                  navigate(`/read-book/${book.id}`);
+
                 } else {
-                  // 🔐 check login
-                  if (!isLoggedIn()) {
-                    localStorage.setItem("redirectAfterLogin", `/payment/${book.id}`);
-                    navigate("/login");
-                    return;
-                  }
 
                   navigate(`/payment/${book.id}`);
+
                 }
+
               }}
             >
-              {book.mode?.toUpperCase() === "FREE"? "📖 Read Now" : "💳 Buy Now"}
+              {
+                book.mode?.toUpperCase() === "FREE" || isPurchased
+                  ? "📖 Read Now"
+                  : "💳 Buy Now"
+              }
             </button>
             <button className="DprimaryBtn" onClick={() => handleAddToWatchlist(book.id)}>
               Add to Watchlist

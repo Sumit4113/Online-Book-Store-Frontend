@@ -28,6 +28,11 @@ export default function BookCard() {
         return acc;
     }, {});
 
+    Object.keys(booksByGenre).forEach((genre) => {
+        booksByGenre[genre].sort(
+            (a, b) => new Date(b.newDate) - new Date(a.newDate)
+        );
+    });
 
 
     return (
@@ -42,16 +47,21 @@ export default function BookCard() {
             {Object.keys(booksByGenre).map((genre) => (
 
                 <div key={genre}>
-                    {/* <button
-                        className="show-more-btn"
-                        onClick={() => navigate(`/genre/${genre}`)}
-                    >
-                        Show More →
-                    </button> */}
-                    <h2 className="genreTitle">{genre}</h2>
+                    <div className="genreHeader">
+                        <h2 className="genreTitle">{genre}</h2>
+                        <div className="showMoreContainer">
+                            <button
+                                className="show-more-btn"
+                                onClick={() => navigate(`/genre/${genre}`)}
+                            >
+                                Show More →
+                            </button>
+                        </div>
+
+                    </div>
                     <div className="bookContainer">
                         <div className="bookGrid">
-                            {booksByGenre[genre].map((item) => (
+                            {booksByGenre[genre].slice(0, 5).map((item) => (
                                 <div className="bookCard" key={item.id}>
                                     <div className="bookImage">
                                         <img src={item.bookImage} alt={item.title} />

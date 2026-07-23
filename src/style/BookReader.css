@@ -1,197 +1,389 @@
-/* Main Layout */
+/* =========================
+   Main Layout
+========================= */
+
 .reader-wrapper {
   display: flex;
   height: 100vh;
-  background: #f5f7fb;
-  overflow: hidden;
+  background: #f4f6fb;
   font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
 }
 
-/* Sidebar */
+/* =========================
+   Sidebar
+========================= */
+
 .reader-sidebar {
-  width: 320px;
+
+  width: 300px;
+
   background: #ffffff;
+
   border-right: 1px solid #e5e7eb;
+
   padding: 25px;
+
   overflow-y: auto;
-  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+
+  flex-shrink: 0;
+
 }
 
 .reader-sidebar img {
+
   width: 100%;
+
   height: 420px;
+
   object-fit: cover;
-  border-radius: 16px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
+
   margin-bottom: 20px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
 }
 
-.reader-sidebar h3 {
-  font-size: 1.6rem;
+.reader-sidebar h2 {
+
+  font-size: 26px;
+
   margin-bottom: 15px;
+
   color: #111827;
+
 }
 
 .reader-sidebar p {
+
   color: #4b5563;
-  margin-bottom: 10px;
-  line-height: 1.5;
+
+  line-height: 1.7;
+
+  margin-bottom: 12px;
+
 }
 
 .desc {
+
   margin-top: 20px;
+
   padding-top: 15px;
-  border-top: 1px solid #e5e7eb;
+
+  border-top: 1px solid #ececec;
+
 }
 
-/* Main Section */
+/* =========================
+   Main Reader
+========================= */
+
 .reader-main {
+
   flex: 1;
+
   display: flex;
+
   flex-direction: column;
-  background: #f9fafb;
+
+  overflow: hidden;
+
 }
 
-/* Header */
+/* =========================
+   Toolbar
+========================= */
+
 .reader-header {
-  height: 75px;
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
+
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
-  padding: 0 30px;
+
+  padding: 15px 20px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
 }
 
-.reader-header button,
+.controls {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+}
+
 .controls button,
 .controls a {
+
+  height: 42px;
+
+  min-width: 42px;
+
+  padding: 0 16px;
+
   border: none;
-  outline: none;
+
+  border-radius: 10px;
+
   text-decoration: none;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  transition: 0.3s;
-}
 
-/* Back Button */
-.reader-header > button {
-  background: #2563eb;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 10px;
-}
-
-.reader-header > button:hover {
-  transform: translateY(-2px);
-}
-
-/* Controls */
-.controls {
   display: flex;
-  gap: 12px;
-}
 
-.controls button {
-  background: #111827;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 10px;
-}
-
-.controls button:hover {
-  background: #1f2937;
-}
-
-.controls a {
-  background: #10b981;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 10px;
-}
-
-.controls a:last-child {
-  background: #f59e0b;
-}
-
-.controls a:hover {
-  transform: translateY(-2px);
-}
-
-/* PDF Section */
-.pdf-frame {
-  flex: 1;
-  width: 100%;
-  border: none;
-  background: white;
-}
-
-/* Loading */
-.center {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 80vh;
-  font-size: 1.5rem;
+
+  justify-content: center;
+
+  background: white;
+
+  color: #374151;
+
+  cursor: pointer;
+
+  transition: .25s;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+
 }
 
-/* Dark Mode */
+.controls button:hover,
+.controls a:hover {
+
+  background: #2563eb;
+
+  color: white;
+
+  transform: translateY(-2px);
+
+}
+
+.controls button:disabled {
+
+  opacity: .45;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  background: #e5e7eb;
+
+  color: #9ca3af;
+
+}
+
+.pageCounter {
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  min-width: 80px;
+
+  text-align: center;
+
+  color: #374151;
+
+}
+
+/* =========================
+   PDF Viewer
+========================= */
+
+.pdf-container {
+
+  flex: 1;
+
+  overflow: auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  padding: 40px;
+
+  background: #edf2f7;
+
+}
+
+.pdf-wrapper {
+
+  display: flex;
+
+  justify-content: center;
+
+  width: 100%;
+
+}
+
+/* PDF Paper */
+
+.react-pdf__Document {
+
+  display: flex;
+
+  justify-content: center;
+
+}
+
+.react-pdf__Page {
+
+  margin-bottom: 25px;
+
+}
+
+.react-pdf__Page canvas {
+
+  border-radius: 10px;
+
+  box-shadow:
+
+    0 12px 30px rgba(0, 0, 0, .18);
+
+}
+
+/* =========================
+   Loading
+========================= */
+
+.center {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  height: 100vh;
+
+  font-size: 24px;
+
+}
+
+/* =========================
+   Dark Mode
+========================= */
+
 .reader-wrapper.dark {
+
   background: #0f172a;
+
 }
 
 .reader-wrapper.dark .reader-sidebar {
+
   background: #111827;
+
   border-right: 1px solid #374151;
+
 }
 
-.reader-wrapper.dark .reader-sidebar h3,
+.reader-wrapper.dark .reader-sidebar h2,
+
 .reader-wrapper.dark .reader-sidebar p {
-  color: #f3f4f6;
+
+  color: #f9fafb;
+
 }
 
 .reader-wrapper.dark .reader-main {
+
   background: #0f172a;
+
 }
 
 .reader-wrapper.dark .reader-header {
+
   background: #111827;
+
   border-bottom: 1px solid #374151;
+
 }
 
-.reader-wrapper.dark .pdf-frame {
+.reader-wrapper.dark .controls button,
+
+.reader-wrapper.dark .controls a {
+
   background: #1f2937;
+
+  color: white;
+
 }
 
-/* Responsive */
-@media (max-width: 992px) {
+.reader-wrapper.dark .controls button:hover,
+
+.reader-wrapper.dark .controls a:hover {
+
+  background: #2563eb;
+
+}
+
+.reader-wrapper.dark .pageCounter {
+
+  color: white;
+
+}
+
+.reader-wrapper.dark .pdf-container {
+
+  background: #1e293b;
+
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media(max-width:992px) {
+
   .reader-wrapper {
+
     flex-direction: column;
+
   }
 
   .reader-sidebar {
+
     width: 100%;
+
     height: auto;
+
   }
 
   .reader-sidebar img {
-    height: 280px;
+
+    height: 250px;
+
   }
 
   .reader-header {
+
     flex-direction: column;
-    gap: 10px;
-    height: auto;
-    padding: 15px;
+
+    gap: 15px;
+
   }
 
   .controls {
-    flex-wrap: wrap;
+
     justify-content: center;
+
   }
 
-  .pdf-frame {
-    height: 70vh;
-  }
 }
