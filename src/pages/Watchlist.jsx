@@ -4,7 +4,7 @@ import "../style/BookCard.css"; // reuse same styles
 import { Link } from "react-router-dom";
 
 export default function Watchlist() {
-
+console.log("Its checking page all working or not watchlist");
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
@@ -12,6 +12,8 @@ export default function Watchlist() {
       .then(res => setBooks(res.data))
       .catch(err => console.error(err));
   }, []);
+
+
 
   return (
     <section className="section">

@@ -10,6 +10,7 @@ pdfjs.GlobalWorkerOptions.workerSrc =
   `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 const BookReader = () => {
+  console.log("Its checking page all working or not bookReader");
   const { id } = useParams();
   const navigate = useNavigate();
 

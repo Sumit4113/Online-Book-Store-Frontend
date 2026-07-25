@@ -7,6 +7,7 @@ import { isLoggedIn } from "../auth/AuthApi";
 import api from "../auth/Api";
 
 export default function BookDetails() {
+  console.log("Its checking page all working or not book detail");
   const { id } = useParams();
   const navigate = useNavigate();
 

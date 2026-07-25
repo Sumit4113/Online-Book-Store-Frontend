@@ -4,7 +4,7 @@ import api from "../auth/Api";
 import "../style/GenreBooks.css";
 
 export default function GenreBooks() {
-
+console.log("Its checking page all working or not genrebook");
   const { genre } = useParams();
 
   const [books, setBooks] = useState([]);

@@ -4,7 +4,7 @@ import "../style/Payment.css";
 import api from "../auth/Api";
 
 export default function Payment() {
-
+console.log("Its checking page all working or not payment");
   const { id } = useParams();
   const navigate = useNavigate();
 

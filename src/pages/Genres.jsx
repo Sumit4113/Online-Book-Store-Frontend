@@ -4,6 +4,7 @@ import api from "../auth/Api";
 import { Link } from "react-router-dom";
 
 export default function Genres() {
+  console.log("Its checking page all working or not Genres");
   const [genresData, setGenresData] = useState([]);
 
   useEffect(() => {

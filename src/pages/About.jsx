@@ -2,6 +2,7 @@ import React from "react";
 import "../style/About.css";
 
 export default function About() {
+  console.log("Its checking page all working or not about");
   return (
     <section className="aboutPage">
       {/* Hero */}
