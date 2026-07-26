@@ -3,16 +3,28 @@
     }
 
     .premium-header {
-        background: #4A2C2A;
+        background: linear-gradient(135deg, #142d4c, #385170);
         color: white;
         text-align: center;
         padding: 40px 20px;
     }
 
-    .premium-container {
-        padding: 40px 20px;
-        max-width: 1200px;
+    .premium-header h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .premium-header p {
+        font-size: 18px;
+        opacity: .9;
+        max-width: 700px;
         margin: auto;
+    }
+
+    .premium-container {
+        max-width: 1250px;
+        margin: auto;
+        padding: 70px 25px;
     }
 
     .premium-benefits {
@@ -31,6 +43,7 @@
     }
 
     .premium-content h2 {
+        color: #142d4c;
         font-size: 28px;
         margin-bottom: 20px;
     }
@@ -43,15 +56,15 @@
     }
 
     .premium-subscribe {
+        background: linear-gradient(135deg, #eef7f5, #ffffff);
+        border-radius: 20px;
         text-align: center;
-        background-color: #fff0e6;
-        padding: 40px 20px;
-        border-radius: 12px;
-        margin-bottom: 60px;
+        padding: 70px 30px;
+        margin-bottom: 80px;
     }
 
     .price-box {
-        border: 2px solid #8B5E3C;
+        border: 2px solid #142d4c;
         padding: 30px;
         display: inline-block;
         border-radius: 10px;
@@ -59,47 +72,130 @@
     }
 
     .price-box h3 {
+        color: #142d4c;
         margin-bottom: 10px;
         font-size: 24px;
     }
 
     .price {
         font-size: 32px;
-        color: #8B5E3C;
+        color: #385170;
         font-weight: bold;
         margin: 10px 0;
     }
 
     .btn-subscribe {
         display: inline-block;
-        background-color: #8B5E3C;
+        margin-top: 25px;
+        padding: 14px 35px;
+        border-radius: 35px;
+        background: #142d4c;
         color: white;
-        padding: 12px 24px;
-        font-size: 16px;
-        border-radius: 8px;
-        margin-top: 15px;
-        transition: background-color 0.3s;
+        font-weight: 600;
+        transition: .3s;
     }
 
     .btn-subscribe:hover {
-        background-color: #6a422e;
+        background: #385170;
+        transform: translateY(-3px);
     }
 
     .premium-faq {
-        background-color: #f5eee8;
-        padding: 40px 20px;
-        border-radius: 12px;
+        background: white;
+        padding: 50px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(20, 45, 76, .08);
+    }
+
+    .premium-faq h2 {
+        color: #142d4c;
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 34px;
+    }
+
+    .faq-box {
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+    .faq-box:last-child {
+        border-bottom: none;
+    }
+
+    .faq-box h4 {
+        color: #142d4c;
+        margin-bottom: 10px;
     }
 
     .faq-box p {
-        margin-bottom: 20px;
-        font-size: 16px;
+        color: #555;
+        line-height: 1.7;
     }
 
+    /* ===========================
+   Footer
+=========================== */
+
     .premium-footer {
-        text-align: center;
-        padding: 20px;
-        background-color: #4A2C2A;
+        background: #142d4c;
         color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 60px;
         font-size: 14px;
+    }
+
+    /* ===========================
+   Responsive
+=========================== */
+
+    @media(max-width:900px) {
+
+        .premium-benefits {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .premium-content li {
+            justify-content: center;
+        }
+
+        .premium-header h1 {
+            font-size: 34px;
+        }
+
+        .price {
+            font-size: 40px;
+        }
+
+    }
+
+    @media(max-width:600px) {
+
+        .premium-header {
+            padding: 60px 20px;
+        }
+
+        .premium-header h1 {
+            font-size: 28px;
+        }
+
+        .premium-content h2 {
+            font-size: 28px;
+        }
+
+        .premium-subscribe h2 {
+            font-size: 28px;
+        }
+
+        .price-box {
+            width: 100%;
+        }
+
+        .premium-faq {
+            padding: 30px 20px;
+        }
+
     }

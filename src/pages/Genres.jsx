@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../style/Genres.css";
+import BookItem from "../components/BookItem";
 import api from "../auth/Api";
 import { Link } from "react-router-dom";
 
@@ -76,29 +77,10 @@ export default function Genres() {
 
           <div className="genreBooksGrid">
             {item.books.map((book) => (
-              <div className="genreBookCard" key={book.id}>
-                <img
-                  src={book.bookImage}
-                  alt={book.title}
-                  className="genreBookImage"
-                />
-
-                <div className="genreBookInfo">
-                  <h3>{book.title}</h3>
-
-                  <p>{book.author}</p>
-
-                  <span className="genrePrice">
-                    ₹ {book.price}
-                  </span>
-
-                  <Link to={`/bookDetail/${book.id}`}>
-                    <button className="genreReadBtn">
-                      {book.mode}
-                    </button>
-                  </Link>
-                </div>
-              </div>
+              <BookItem
+                key={book.id}
+                item={book}
+              />
             ))}
           </div>
         </section>

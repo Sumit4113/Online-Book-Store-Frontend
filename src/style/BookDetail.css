@@ -276,6 +276,17 @@
 
     color:#142d4c;
 }
+.relatedBooksSection{
+    margin-top:70px;
+}
+
+.relatedTitle{
+    font-size:28px;
+    color:#142d4c;
+    margin-bottom:30px;
+}
+
+
 
 /* ===========================
    Responsive

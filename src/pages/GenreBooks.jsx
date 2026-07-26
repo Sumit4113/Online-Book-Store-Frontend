@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import BookItem from "../components/BookItem";
 import api from "../auth/Api";
 import "../style/GenreBooks.css";
 
 export default function GenreBooks() {
-console.log("Its checking page all working or not genrebook");
+  console.log("Its checking page all working or not genrebook");
   const { genre } = useParams();
 
   const [books, setBooks] = useState([]);
@@ -25,22 +26,7 @@ console.log("Its checking page all working or not genrebook");
       <div className="genre-grid">
 
         {books.map(book => (
-
-          <div
-            key={book.id}
-            className="genre-card"
-          >
-            <img
-              src={book.bookImage}
-              alt={book.title}
-            />
-
-            <h3>{book.title}</h3>
-
-            <p>{book.author}</p>
-
-          </div>
-
+          <BookItem key={book.id} item={book} />
         ))}
 
       </div>

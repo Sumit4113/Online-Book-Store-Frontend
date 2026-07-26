@@ -16,7 +16,7 @@
 
 .reader-sidebar {
 
-  width: 300px;
+  width: 280px;
 
   background: #ffffff;
 
@@ -31,19 +31,15 @@
 }
 
 .reader-sidebar img {
-
   width: 100%;
-
-  height: 420px;
-
+  width: 180px;
+  height: 260px;
+  margin: auto;
+  display: block;
   object-fit: cover;
-
   border-radius: 15px;
-
   box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
-
   margin-bottom: 20px;
-
 }
 
 .reader-sidebar h2 {
@@ -66,13 +62,17 @@
 
 }
 
-.desc {
+.desc{
 
-  margin-top: 20px;
+    margin-top:25px;
 
-  padding-top: 15px;
+    padding-top:20px;
 
-  border-top: 1px solid #ececec;
+    border-top:1px solid #ddd;
+
+    font-size:15px;
+
+    line-height:1.9;
 
 }
 
@@ -106,7 +106,9 @@
 
   padding: 15px 20px;
 
-  background: #ffffff;
+  backdrop-filter: blur(12px);
+
+  background: rgba(255, 255, 255, .88);
 
   border-bottom: 1px solid #e5e7eb;
 
@@ -132,35 +134,20 @@
 
 .controls button,
 .controls a {
-
   height: 42px;
-
   min-width: 42px;
-
   padding: 0 16px;
-
   border: none;
-
   border-radius: 10px;
-
   text-decoration: none;
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
   background: white;
-
   color: #374151;
-
   cursor: pointer;
-
   transition: .25s;
-
   box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
-
 }
 
 .controls button:hover,
@@ -188,17 +175,15 @@
 
 }
 
-.pageCounter {
+.pageCounter{
 
-  font-size: 16px;
+    background:white;
 
-  font-weight: 700;
+    padding:8px 18px;
 
-  min-width: 80px;
+    border-radius:30px;
 
-  text-align: center;
-
-  color: #374151;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
 
 }
 
@@ -207,19 +192,13 @@
 ========================= */
 
 .pdf-container {
-
   flex: 1;
-
   overflow: auto;
-
   display: flex;
-
   justify-content: center;
-
-  padding: 40px;
-
-  background: #edf2f7;
-
+  align-items: flex-start;
+  padding: 60px 0;
+  background: #d9d9d9;
 }
 
 .pdf-wrapper {
@@ -249,13 +228,16 @@
 }
 
 .react-pdf__Page canvas {
-
-  border-radius: 10px;
-
+  border-radius: 6px;
+  background: white;
   box-shadow:
+    0 15px 45px rgba(0, 0, 0, .25);
 
-    0 12px 30px rgba(0, 0, 0, .18);
+  transition: .3s;
+}
 
+.react-pdf__Page canvas:hover {
+  transform: scale(1.01);
 }
 
 /* =========================

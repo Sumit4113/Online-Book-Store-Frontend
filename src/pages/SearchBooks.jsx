@@ -1,17 +1,14 @@
-import React, {useEffect,useState} from "react";
-
-import {useParams,useNavigate} from "react-router-dom";
-
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import api from "../auth/Api";
-
+import BookItem from "../components/BookItem";
 import "../style/Search.css";
 
 export default function SearchBooks() {
 
     const { keyword } = useParams();
 
-    const navigate = useNavigate();
-
+   
     const [books, setBooks] = useState([]);
 
     useEffect(() => {
@@ -56,40 +53,8 @@ export default function SearchBooks() {
 
                 <div className="books-grid">
 
-                    {books.map((book) => (
-
-                        <div
-                            key={book.id}
-                            className="book-card"
-                            onClick={() =>
-                                navigate(`/bookDetail/${book.id}`)
-                            }
-                        >
-
-                            <img
-                                src={book.bookImage}
-                                alt={book.title}
-                                className="book-image"
-                            />
-
-                            <div className="book-content">
-
-                                <h3>
-                                    {book.title}
-                                </h3>
-
-                                <p className="author">
-                                    {book.author}
-                                </p>
-
-                                <span className="price">
-                                    ₹{book.price}
-                                </span>
-
-                            </div>
-
-                        </div>
-
+                    {books.map(book => (
+                        <BookItem key={book.id} item={book} />
                     ))}
 
                 </div>

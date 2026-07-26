@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import "../style/newArrivals.css";
+import BookItem from "../components/BookItem";
 import api from "../auth/Api";
-import { useNavigate } from "react-router-dom";
+
 
 export default function NewArrivals() {
 
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    const navigate = useNavigate();
+    
 
     useEffect(() => {
 
@@ -51,31 +52,8 @@ export default function NewArrivals() {
 
             <div className="arrivalGrid">
 
-                {books.map((book) => (
-
-                    <div
-                        key={book.id}
-                        className="arrivalCard"
-                        onClick={() =>
-                            navigate(`/bookDetail/${book.id}`)
-                        }
-                    >
-
-                        <img
-                            src={book.bookImage}
-                            alt={book.title}
-                        />
-
-                        <h3>{book.title}</h3>
-
-                        <p>{book.author}</p>
-
-                        <span>
-                            ₹{book.price}
-                        </span>
-
-                    </div>
-
+                {books.map(book => (
+                    <BookItem key={book.id} item={book} />
                 ))}
 
             </div>

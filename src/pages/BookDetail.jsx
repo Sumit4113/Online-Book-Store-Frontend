@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "../style/BookDetail.css";
 import { useParams } from "react-router-dom";
-
+import Loader from "../components/Loader";
+import BookItem from "../components/BookItem";
 import { useNavigate } from "react-router-dom";
 import { isLoggedIn } from "../auth/AuthApi";
 import api from "../auth/Api";
@@ -10,7 +11,7 @@ export default function BookDetails() {
   console.log("Its checking page all working or not book detail");
   const { id } = useParams();
   const navigate = useNavigate();
-
+  const [relatedBooks, setRelatedBooks] = useState([]);
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadingWatchlist, setLoadingWatchlist] = useState(false);
@@ -33,6 +34,18 @@ export default function BookDetails() {
         const bookData = response.data;
 
         setBook(bookData);
+
+        const allBooksRes = await api.get("/books/getAllBooks");
+
+        const related = allBooksRes.data
+          .filter(
+            (b) =>
+              b.genre === bookData.genre &&
+              b.id !== bookData.id
+          )
+          .slice(0, 4);
+
+        setRelatedBooks(related);
 
         // If logged in and book is PAID, check purchase
         if (
@@ -64,8 +77,8 @@ export default function BookDetails() {
   }, [id]);
 
   if (loading) {
-    return <h2 style={{ textAlign: "center" }}>Loading...</h2>;
-  }
+  return <Loader message="Loading book details..." />;
+}
 
   if (!book) {
     return <h2 style={{ textAlign: "center" }}>Book not found</h2>;
@@ -171,7 +184,25 @@ export default function BookDetails() {
           </div>
         </div>
       </div>
+      {relatedBooks.length > 0 && (
+        <section className="relatedBooksSection">
 
+          <h2 className="relatedTitle">
+            📚 Related Books
+          </h2>
+
+          <div className="bookGrid">
+            {relatedBooks.map((item) => (
+              <BookItem
+                key={item.id}
+                item={item}
+                small
+              />
+            ))}
+          </div>
+
+        </section>
+      )}
 
     </section>
   );
