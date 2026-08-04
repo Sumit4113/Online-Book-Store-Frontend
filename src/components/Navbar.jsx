@@ -54,7 +54,7 @@ function Navbar() {
 
 		<section id="navbar">
 			<div className="navContainer">
-				<div className="logo">
+				<Link to="/" className="bigLogo">
 					<svg
 						width="28"
 						height="28"
@@ -71,7 +71,7 @@ function Navbar() {
 
 					<span className="logoText">OnlineBookStore</span>
 
-				</div>
+				</Link>
 
 				<div className="navLinks">
 					<Link to="/">Home</Link>
