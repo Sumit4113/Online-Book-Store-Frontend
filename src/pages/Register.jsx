@@ -1,82 +1,141 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../auth/AuthApi";
-import { useNavigate } from "react-router-dom";
 import "../style/Auth.css";
 
 export default function Register() {
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-  userName: "",
-  userEmail: "",
-  userPassword: ""
-  
-});
+    const [form, setForm] = useState({
+        userName: "",
+        userEmail: "",
+        userPassword: ""
+    });
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+    const [emailError, setEmailError] = useState("");
+    const [loading, setLoading] = useState(false);
 
+    const handleChange = (e) => {
 
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+        // Remove email error when user starts typing again
+        if (e.target.name === "userEmail") {
+            setEmailError("");
+        }
+    };
 
-    try {
-      const res = await registerUser(form);
+    const handleSubmit = async (e) => {
 
-      if (!res) {
-        alert("Registration failed");
-        return;
-      }
+        e.preventDefault();
 
-      alert("Registration successful 🎉");
-      navigate("/login");
+        setEmailError("");
 
-    } catch (error) {
-      console.log(error);
-      alert("Something went wrong");
-    }
-  };
+        try {
 
-  return (
-    <section className="authPage">
-      <form className="authCard" onSubmit={handleSubmit}>
-        <h2>Create Account ✨</h2>
-        <p className="authSub">Join our book world</p>
+            setLoading(true);
 
-        <input
-          type="text"
-          name="userName"
-          placeholder="Full Name"
-          onChange={handleChange}
-          required
-        />
+            const res = await registerUser(form);
 
-        <input
-          type="email"
-          name="userEmail"
-          placeholder="Email address"
-          onChange={handleChange}
-          required
-        />
+            if (!res) {
+                alert("Registration failed");
+                return;
+            }
 
-        <input
-          type="password"
-          name="userPassword"
-          placeholder="Password"
-          onChange={handleChange}
-          required
-        />
+            alert("Registration successful 🎉");
 
-        <button type="submit">Register</button>
+            navigate("/login");
 
-        <p className="authSwitch">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </form>
-    </section>
-  );
+        } catch (error) {
+
+            console.log(error);
+
+            const message = error.response?.data;
+
+            if (message === "Email already exists") {
+
+                setEmailError("Email already exists");
+
+            } else if (message === "Email is required") {
+
+                setEmailError("Email is required");
+
+            } else {
+
+                alert("Something went wrong");
+            }
+
+        } finally {
+
+            setLoading(false);
+        }
+    };
+
+    return (
+        <section className="authPage">
+
+            <form
+                className="authCard"
+                onSubmit={handleSubmit}
+            >
+
+                <h2>Create Account ✨</h2>
+
+                <p className="authSub">
+                    Join our book world
+                </p>
+
+                <input
+                    type="text"
+                    name="userName"
+                    placeholder="Full Name"
+                    value={form.userName}
+                    onChange={handleChange}
+                    required
+                />
+
+                <input
+                    type="email"
+                    name="userEmail"
+                    placeholder="Email address"
+                    value={form.userEmail}
+                    onChange={handleChange}
+                    required
+                />
+
+                {emailError && (
+                    <p className="fieldError">
+                        {emailError}
+                    </p>
+                )}
+
+                <input
+                    type="password"
+                    name="userPassword"
+                    placeholder="Password"
+                    value={form.userPassword}
+                    onChange={handleChange}
+                    required
+                />
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                >
+                    {loading ? "Registering..." : "Register"}
+                </button>
+
+                <p className="authSwitch">
+                    Already have an account?{" "}
+                    <Link to="/login">Login</Link>
+                </p>
+
+            </form>
+
+        </section>
+    );
 }

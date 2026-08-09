@@ -21,6 +21,9 @@ import PrimiumSubs from "../pages/PrimiumSubs";
 import NewArrivals from "../pages/NewArrivals";
 import SearchBooks from "../pages/SearchBooks";
 import GenreBooks from "../pages/GenreBooks";
+import ForgotPassword from "../pages/ForgotPassword";
+import ResetPassword from "../pages/ResetPassword";
+
 
 const UserLayout = () => {
   return (
@@ -39,6 +42,8 @@ const UserLayout = () => {
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />}/>
+        <Route path="/reset-password" element={<ResetPassword />}/>
         <Route path="/about" element={<About />} />
         <Route path="/primiumsubs" element={<PrimiumSubs />} />
         <Route path="/newArrivals" element={<NewArrivals />} />

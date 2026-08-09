@@ -56,6 +56,17 @@ export const logout = async () => {
   window.location.href = "/login";
 };
 
+export const forgotPassword = async (email) => {
+
+    const response = await api.post(
+        "/auth/forgot-password",
+        { email }
+    );
+
+    return response.data;
+
+};
+
 export const registerUser = async (userData) => {
   try {
     const res = await api.post("/auth/register", userData);

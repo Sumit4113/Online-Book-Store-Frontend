@@ -28,10 +28,10 @@ export default function Login() {
       console.log("ROLE:", role);
 
       if (role === "ADMIN") {
-      console.log("Going to admin page");
+        console.log("Going to admin page");
         navigate("/admin");
       } else {
-      console.log("Going to home page ");
+        console.log("Going to home page ");
         navigate("/");
       }
 
@@ -63,7 +63,15 @@ export default function Login() {
           required
         />
 
+        <div className="forgot-password">
+          <Link to="/forgot-password">
+            Forgot Password?
+          </Link>
+        </div>
+
         <button type="submit">Login</button>
+
+
 
         <p className="authSwitch">
           Don’t have an account? <Link to="/register">Register</Link>
