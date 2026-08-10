@@ -130,7 +130,7 @@ export default function BookDetails() {
             ⭐⭐⭐⭐☆ <span>({book.rating} / 5)</span>
           </div>
 
-          <p className="Dprice">{book.price}</p>
+          <p className="Dprice">${book.price}</p>
 
           <div className="Dactions">
             <button

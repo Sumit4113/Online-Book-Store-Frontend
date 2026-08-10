@@ -1,269 +1,340 @@
-
-/* =========================
-   Main Layout
-========================= */
+/* =========================================================
+   BOOK READER
+========================================================= */
 
 .reader-wrapper {
     display: flex;
-
     width: 100%;
     height: 100vh;
-
+    height: 100dvh;
     background: #f4f6fb;
-
     font-family: "Segoe UI", sans-serif;
-
     overflow: hidden;
 }
 
 
-/* =========================
-   Sidebar
-========================= */
+/* =========================================================
+   SIDEBAR
+========================================================= */
 
 .reader-sidebar {
     width: 280px;
-
     min-width: 280px;
-
     background: #ffffff;
-
     border-right: 1px solid #e5e7eb;
-
     padding: 25px;
-
     overflow-y: auto;
-
     flex-shrink: 0;
-
     box-sizing: border-box;
 }
 
 .reader-sidebar img {
     width: 180px;
-
     height: 260px;
-
     margin: 0 auto 20px;
-
     display: block;
-
     object-fit: cover;
-
     border-radius: 15px;
-
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, .15);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
 .reader-sidebar h2 {
     font-size: 26px;
-
     margin: 0 0 15px;
-
     color: #111827;
-
     line-height: 1.3;
 }
 
 .reader-sidebar p {
     color: #4b5563;
-
     line-height: 1.7;
-
     margin: 0 0 12px;
 }
 
 .desc {
     margin-top: 25px;
-
     padding-top: 20px;
-
     border-top: 1px solid #ddd;
-
     font-size: 15px;
-
-    line-height: 1.9;
+    line-height: 1.8;
 }
 
 
-/* =========================
-   Main Reader
-========================= */
+/* =========================================================
+   BOOKMARKS
+========================================================= */
+
+.bookmarks-list {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.bookmarks-list h3 {
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.bookmarks-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bookmarks-list li {
+    margin-bottom: 8px;
+}
+
+.bookmarks-list button {
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: #374151;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.bookmarks-list button:hover {
+    background: #142d4c;
+    color: white;
+}
+
+
+/* =========================================================
+   MAIN READER
+========================================================= */
 
 .reader-main {
     flex: 1;
-
     min-width: 0;
+    min-height: 0;
 
     display: flex;
-
     flex-direction: column;
 
     overflow: hidden;
 }
 
 
-/* =========================
-   Toolbar
-========================= */
+/* =========================================================
+   READER HEADER
+========================================================= */
 
 .reader-header {
     display: flex;
-
-    justify-content: space-between;
-
     align-items: center;
-
-    gap: 15px;
 
     padding: 12px 20px;
 
-    backdrop-filter: blur(12px);
-
-    background: rgba(255, 255, 255, .88);
-
+    background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid #e5e7eb;
 
-    position: sticky;
-
-    top: 0;
-
+    position: relative;
     z-index: 100;
 
     flex-shrink: 0;
-
     box-sizing: border-box;
 }
 
 .controls {
+    width: 100%;
+
     display: flex;
-
     align-items: center;
-
     gap: 10px;
 
     flex-wrap: wrap;
 }
 
+
+/* =========================================================
+   CONTROL BUTTONS
+========================================================= */
+
 .controls button,
 .controls a {
     height: 42px;
-
     min-width: 42px;
 
-    padding: 0 16px;
+    padding: 0 15px;
 
     border: none;
-
     border-radius: 10px;
 
     text-decoration: none;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    background: white;
-
+    background: #ffffff;
     color: #374151;
 
     cursor: pointer;
 
-    transition: .25s;
+    transition: 0.25s;
 
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, .08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
     box-sizing: border-box;
+
+    white-space: nowrap;
 }
 
 .controls button:hover,
 .controls a:hover {
-    background: #2563eb;
-
+    background: #142d4c;
     color: white;
-
     transform: translateY(-2px);
 }
 
 .controls button:disabled {
-    opacity: .45;
-
+    opacity: 0.45;
     cursor: not-allowed;
 
     transform: none;
 
     background: #e5e7eb;
-
     color: #9ca3af;
 }
 
-.pageCounter {
-    background: white;
 
-    padding: 8px 18px;
+/* =========================================================
+   PAGE COUNTER
+========================================================= */
+
+.pageCounter {
+    min-width: 75px;
+
+    padding: 9px 14px;
+
+    background: #ffffff;
 
     border-radius: 30px;
 
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, .08);
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #374151;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 
     white-space: nowrap;
 }
 
 
-/* =========================
-   PDF Viewer
-========================= */
+/* =========================================================
+   READING PROGRESS
+========================================================= */
+
+.progress {
+    width: 100px;
+    height: 6px;
+
+    background: #e5e7eb;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin-left: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: #142d4c;
+
+    border-radius: 10px;
+
+    transition: width 0.3s ease;
+}
+
+
+/* =========================================================
+   READING TIME
+========================================================= */
+
+.reading-time {
+    padding: 8px 12px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #374151;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PDF CONTAINER
+========================================================= */
 
 .pdf-container {
     flex: 1;
-
+    min-width: 0;
     min-height: 0;
 
     overflow: auto;
 
     display: flex;
-
     justify-content: center;
-
     align-items: flex-start;
 
-    padding: 40px 20px;
+    padding: 35px 20px;
 
     background: #d9d9d9;
 
     box-sizing: border-box;
+
+    -webkit-overflow-scrolling: touch;
 }
+
+
+/* =========================================================
+   PDF WRAPPER
+========================================================= */
 
 .pdf-wrapper {
-    display: flex;
-
-    justify-content: center;
-
     width: 100%;
 
-    min-width: min-content;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    box-sizing: border-box;
 }
 
 
-/* =========================
-   PDF Document
-========================= */
+/* =========================================================
+   REACT PDF
+========================================================= */
 
 .react-pdf__Document {
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
+
+    width: 100%;
 }
 
 .react-pdf__Page {
     margin-bottom: 25px;
+
+    display: flex;
+    justify-content: center;
 
     max-width: 100%;
 }
@@ -272,44 +343,41 @@
     display: block;
 
     max-width: 100%;
-
     height: auto !important;
 
-    border-radius: 6px;
+    background: #ffffff;
 
-    background: white;
+    border-radius: 5px;
 
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, .25);
-
-    transition: .3s;
-}
-
-.react-pdf__Page canvas:hover {
-    transform: scale(1.01);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
 }
 
 
-/* =========================
-   Loading
-========================= */
+/* =========================================================
+   CENTER LOADING
+========================================================= */
 
 .center {
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
+    width: 100%;
     height: 100vh;
 
-    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 22px;
+
+    color: #111827;
+
+    background: #f4f6fb;
 }
 
 
-/* =====================================================
-   TABLET
-===================================================== */
+/* =========================================================
+   MOBILE/TABLET
+========================================================= */
 
 @media (max-width: 992px) {
 
@@ -317,287 +385,354 @@
         flex-direction: column;
 
         height: 100vh;
+        height: 100dvh;
     }
 
-    /*
-       Make sidebar compact instead of
-       taking the entire screen.
-    */
+    /* ---------- Sidebar ---------- */
 
     .reader-sidebar {
         width: 100%;
-
         min-width: 0;
 
         height: auto;
+        max-height: 190px;
 
-        max-height: 230px;
-
-        padding: 15px;
+        padding: 12px 15px;
 
         display: flex;
-
         align-items: center;
 
-        gap: 20px;
+        gap: 15px;
 
         overflow-y: auto;
+        overflow-x: hidden;
 
         border-right: none;
-
         border-bottom: 1px solid #e5e7eb;
-
-        box-sizing: border-box;
     }
 
     .reader-sidebar img {
-        width: 110px;
-
-        height: 155px;
+        width: 90px;
+        height: 130px;
 
         flex-shrink: 0;
 
         margin: 0;
+
+        border-radius: 10px;
     }
 
     .reader-sidebar h2 {
-        font-size: 21px;
-
-        margin-bottom: 8px;
+        font-size: 19px;
+        margin-bottom: 7px;
     }
 
     .reader-sidebar p {
         font-size: 13px;
-
         line-height: 1.5;
 
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
 
     .desc {
-        margin-top: 10px;
+        margin-top: 8px;
+        padding-top: 8px;
 
-        padding-top: 10px;
-
-        font-size: 13px;
-
+        font-size: 12px;
         line-height: 1.5;
     }
 
-    .reader-main {
-        min-height: 0;
-
-        flex: 1;
+    .bookmarks-list {
+        display: none;
     }
+
+
+    /* ---------- Main ---------- */
+
+    .reader-main {
+        flex: 1;
+        min-height: 0;
+    }
+
+
+    /* ---------- Header ---------- */
 
     .reader-header {
-        padding: 10px 15px;
+        padding: 8px 10px;
     }
 
+    .controls {
+        justify-content: center;
+        gap: 7px;
+    }
+
+    .controls button,
+    .controls a {
+        height: 38px;
+
+        min-width: 38px;
+
+        padding: 0 10px;
+
+        font-size: 12px;
+
+        border-radius: 8px;
+    }
+
+    .pageCounter {
+        min-width: 65px;
+
+        padding: 7px 10px;
+
+        font-size: 12px;
+    }
+
+    .progress {
+        width: 70px;
+    }
+
+    .reading-time {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+
+    /* ---------- PDF ---------- */
+
     .pdf-container {
-        padding: 25px 15px;
+        padding: 20px 10px;
+
+        justify-content: center;
+
+        overflow-x: auto;
+        overflow-y: auto;
+    }
+
+    .pdf-wrapper {
+        width: 100%;
+        min-width: 0;
+
+        justify-content: center;
+    }
+
+    .react-pdf__Document {
+        width: 100%;
+    }
+
+    .react-pdf__Page {
+        width: 100%;
+        max-width: 100%;
+
+        margin-bottom: 18px;
+    }
+
+    .react-pdf__Page canvas {
+        max-width: 100% !important;
+        height: auto !important;
     }
 }
 
 
-/* =====================================================
-   MOBILE
-===================================================== */
+/* =========================================================
+   PHONE
+========================================================= */
 
 @media (max-width: 600px) {
 
     .reader-wrapper {
         height: 100dvh;
-
         overflow: hidden;
     }
 
 
-    /* =========================
-       Compact Book Information
-    ========================= */
+    /* ---------- Sidebar ---------- */
 
     .reader-sidebar {
-        max-height: 150px;
+        max-height: 125px;
 
-        padding: 10px 12px;
+        padding: 8px 10px;
 
-        gap: 12px;
+        gap: 10px;
 
         align-items: flex-start;
     }
 
     .reader-sidebar img {
-        width: 75px;
+        width: 65px;
+        height: 92px;
 
-        height: 105px;
-
-        border-radius: 8px;
-
-        box-shadow:
-            0 6px 15px rgba(0, 0, 0, .15);
+        border-radius: 7px;
     }
 
     .reader-sidebar h2 {
-        font-size: 17px;
+        font-size: 15px;
 
-        margin-bottom: 5px;
+        margin-bottom: 4px;
 
         line-height: 1.2;
     }
 
     .reader-sidebar p {
-        font-size: 12px;
+        font-size: 11px;
 
-        line-height: 1.4;
+        line-height: 1.3;
 
-        margin-bottom: 3px;
+        margin-bottom: 2px;
     }
-
-    /*
-       Description takes too much
-       space on mobile.
-    */
 
     .desc {
         display: none;
     }
 
 
-    /* =========================
-       Reader Header
-    ========================= */
+    /* ---------- Header ---------- */
 
     .reader-header {
-        padding: 8px 10px;
-
-        flex-direction: column;
-
-        gap: 8px;
-
-        align-items: stretch;
+        padding: 7px 6px;
     }
 
     .controls {
-        width: 100%;
+        gap: 5px;
 
         justify-content: center;
-
-        gap: 6px;
     }
 
     .controls button,
     .controls a {
-        height: 36px;
+        height: 34px;
 
-        min-width: 36px;
+        min-width: 34px;
 
-        padding: 0 10px;
+        padding: 0 7px;
 
-        border-radius: 8px;
+        border-radius: 7px;
 
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .pageCounter {
-        padding: 6px 12px;
+        min-width: 55px;
 
-        font-size: 12px;
+        padding: 6px 8px;
+
+        font-size: 11px;
     }
 
+    .progress {
+        width: 55px;
+        height: 5px;
+    }
 
-    /* =========================
-       PDF
-    ========================= */
+    .reading-time {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
 
     .pdf-container {
-        padding: 15px 8px;
+        padding: 12px 4px;
 
-        justify-content: flex-start;
+        justify-content: center;
 
-        overflow-x: auto;
-
+        overflow-x: hidden;
         overflow-y: auto;
-
-        -webkit-overflow-scrolling: touch;
     }
 
     .pdf-wrapper {
-        width: auto;
+        width: 100%;
+        min-width: 0;
 
-        min-width: 100%;
-
+        display: flex;
         justify-content: center;
     }
 
+    .react-pdf__Document {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+    }
+
     .react-pdf__Page {
-        margin-bottom: 15px;
+        width: 100% !important;
+        max-width: 100% !important;
+
+        margin-bottom: 12px;
     }
 
     .react-pdf__Page canvas {
-        max-width: none;
-
-        width: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
 
         height: auto !important;
+
+        border-radius: 2px;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
     }
 }
 
-
-/* =====================================================
-   VERY SMALL PHONE
-===================================================== */
 
 @media (max-width: 380px) {
 
     .reader-sidebar {
-        max-height: 125px;
+        max-height: 110px;
 
-        padding: 8px 10px;
+        padding: 7px 8px;
     }
 
     .reader-sidebar img {
-        width: 60px;
-
-        height: 85px;
+        width: 55px;
+        height: 78px;
     }
 
     .reader-sidebar h2 {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .reader-sidebar p {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .reader-header {
-        padding: 6px;
+        padding: 5px 4px;
     }
 
     .controls {
-        gap: 4px;
+        gap: 3px;
     }
 
     .controls button,
     .controls a {
-        height: 32px;
+        height: 31px;
 
-        min-width: 32px;
+        min-width: 31px;
 
-        padding: 0 7px;
+        padding: 0 6px;
 
-        font-size: 11px;
+        font-size: 10px;
+    }
+
+    .pageCounter {
+        min-width: 48px;
+
+        padding: 5px 6px;
+
+        font-size: 10px;
+    }
+
+    .progress {
+        width: 45px;
+    }
+
+    .reading-time {
+        font-size: 9px;
+        padding: 4px 5px;
     }
 
     .pdf-container {
-        padding: 10px 5px;
+        padding: 8px 2px;
     }
 }
-
-
-/* =========================
-   Dark Mode
-========================= */
 
 .reader-wrapper.dark {
     background: #0f172a;
@@ -605,12 +740,19 @@
 
 .reader-wrapper.dark .reader-sidebar {
     background: #111827;
-
-    border-right: 1px solid #374151;
+    border-color: #374151;
 }
 
 .reader-wrapper.dark .reader-sidebar h2,
 .reader-wrapper.dark .reader-sidebar p {
+    color: #f9fafb;
+}
+
+.reader-wrapper.dark .bookmarks-list {
+    border-color: #374151;
+}
+
+.reader-wrapper.dark .bookmarks-list h3 {
     color: #f9fafb;
 }
 
@@ -620,28 +762,36 @@
 
 .reader-wrapper.dark .reader-header {
     background: #111827;
-
-    border-bottom: 1px solid #374151;
+    border-color: #374151;
 }
 
 .reader-wrapper.dark .controls button,
 .reader-wrapper.dark .controls a {
     background: #1f2937;
-
-    color: white;
+    color: #ffffff;
 }
 
 .reader-wrapper.dark .controls button:hover,
 .reader-wrapper.dark .controls a:hover {
     background: #2563eb;
+    color: #ffffff;
 }
 
 .reader-wrapper.dark .pageCounter {
-    color: white;
+    color: #ffffff;
+    background: #1f2937;
+}
 
+.reader-wrapper.dark .reading-time {
+    color: #ffffff;
     background: #1f2937;
 }
 
 .reader-wrapper.dark .pdf-container {
     background: #1e293b;
+}
+
+.reader-wrapper.dark .center {
+    background: #0f172a;
+    color: #ffffff;
 }

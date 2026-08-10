@@ -1,11 +1,14 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080/",
+  baseURL: "https://onlinebookstore-22vy.onrender.com/",
   withCredentials: true
 });
 
-//https://onlinebookstore-22vy.onrender.com
+
+// =====================================================
+// REQUEST INTERCEPTOR
+// =====================================================
 
 api.interceptors.request.use((config) => {
 
@@ -19,6 +22,9 @@ api.interceptors.request.use((config) => {
 });
 
 
+// =====================================================
+// RESPONSE INTERCEPTOR
+// =====================================================
 
 api.interceptors.response.use(
 
@@ -28,29 +34,54 @@ api.interceptors.response.use(
 
     const originalRequest = error.config;
 
-    // Access token expired
+    // No response from server
+    if (!error.response) {
+      return Promise.reject(error);
+    }
+
+    const status = error.response.status;
+
+    // URL of the failed request
+    const requestUrl = originalRequest?.url || "";
+
+
+    // =================================================
+    // DO NOT REFRESH TOKEN FOR AUTHENTICATION REQUESTS
+    // =================================================
+
+    const isAuthRequest =
+      requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/register") ||
+      requestUrl.includes("/auth/forgot-password") ||
+      requestUrl.includes("/auth/reset-password") ||
+      requestUrl.includes("/auth/refresh");
+
+
+    // =================================================
+    // REFRESH ACCESS TOKEN
+    // =================================================
+
     if (
-      error.response?.status === 401 &&
-      !originalRequest._retry
+      status === 401 &&
+      !originalRequest._retry &&
+      !isAuthRequest
     ) {
 
       originalRequest._retry = true;
 
       try {
 
-        // Request new access token
         const response = await axios.post(
-          "http://localhost:8080/auth/refresh",
+          "https://onlinebookstore-22vy.onrender.com/auth/refresh",
           {},
           {
             withCredentials: true
           }
         );
 
-        //https://onlinebookstore-22vy.onrender.com/auth/refresh
-
         const newAccessToken =
           response.data.accessToken;
+
 
         // Save new access token
         localStorage.setItem(
@@ -58,15 +89,22 @@ api.interceptors.response.use(
           newAccessToken
         );
 
-        // Retry original request
+
+        // Add new token to original request
         originalRequest.headers.Authorization =
           `Bearer ${newAccessToken}`;
 
+
+        // Retry original request
         return api(originalRequest);
 
       } catch (refreshError) {
 
-        // Refresh token also expired
+        console.log(
+          "Refresh token failed:",
+          refreshError
+        );
+
         localStorage.clear();
 
         window.location.href = "/login";
@@ -75,8 +113,12 @@ api.interceptors.response.use(
       }
     }
 
+
+    // Normal error
     return Promise.reject(error);
   }
 );
 
+
 export default api;
+

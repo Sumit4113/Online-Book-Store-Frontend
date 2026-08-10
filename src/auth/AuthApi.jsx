@@ -39,31 +39,25 @@ export const isLoggedIn = () => {
 export const logout = async () => {
 
   try {
-
     await api.post("/auth/logout");
-    localStorage.clear();
   } catch (e) {
-
     console.log(e);
-
   }
 
-  localStorage.removeItem("accessToken");
-  localStorage.removeItem("role");
-  localStorage.removeItem("username");
-  localStorage.removeItem("userId");
+  localStorage.clear();
 
   window.location.href = "/login";
 };
 
+
 export const forgotPassword = async (email) => {
 
-    const response = await api.post(
-        "/auth/forgot-password",
-        { email }
-    );
+  const response = await api.post(
+    "/auth/forgot-password",
+    { email }
+  );
 
-    return response.data;
+  return response.data;
 
 };
 
