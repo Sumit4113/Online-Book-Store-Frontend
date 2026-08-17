@@ -69,7 +69,7 @@ function Navbar() {
 					</svg>
 
 
-					<span className="logoText">OnlineBookStore</span>
+					<span className="logoText">OnlineBookReader</span>
 
 				</Link>
 
