@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://onlinebookstore-22vy.onrender.com/",
+  baseURL: "https://onlinebookstore-1-uxex.onrender.com/",
   withCredentials: true
 });
 
@@ -72,7 +72,7 @@ api.interceptors.response.use(
       try {
 
         const response = await axios.post(
-          "https://onlinebookstore-22vy.onrender.com/auth/refresh",
+          "https://onlinebookstore-1-uxex.onrender.com/auth/refresh",
           {},
           {
             withCredentials: true
